@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFB3DE">
+<title>(광고) ★축★ 빌런즈님 당첨!!</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="(광고) ★축★ 빌런즈님 당첨!!">
+<meta property="og:description" content="빌런즈 회원님께 편지 1통이 도착했습니다. 지금 바로 열어 보세요 ♥">
+<meta name="description" content="빌런즈 회원님께 편지 1통이 도착했습니다. 지금 바로 열어 보세요 ♥">
+<link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  오늘의 한 줄 초대장 (재사용 틀)
+  {{…}} 자리는 build-invite.mjs 가 채워요. 직접 고칠 땐 아래 INVITE 값만 바꾸면 돼요.
+  흐름: 봉투(누르기) → 도장 깨짐·뚜껑 열림·편지 올라옴·꽃가루 → 광고 메일 모양 초대장 → [지금 바로 클릭!!] → 앱
+-->
+<script>window.INVITE = {"url":"../xh-5ikhd/","colors":["#E5484D","#3F8CFF","#F5B82E","#2BB673","#9B7BEA","#FF6FAE"],"ticketNo":1};</script>
+<style>
+@font-face { font-family: G; src: url(fonts/Galmuri11.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: G; font-weight: 700; src: url(fonts/Galmuri11-Bold.woff2) format('woff2'); font-display: swap; }
+:root {
+  --ink: #2A2142; --paper: #FFFDF8; --pink: #FF3D7F; --pink2: #FFB3DE; --lav: #E6DBFF; --sky: #C9F7FF; --lemon: #FFF3A8; --lime: #C9F25B;
+  --accent: #E5484D;
+  --c1: #E5484D; --c2: #3F8CFF; --c3: #F5B82E; --c4: #2BB673; --c5: #9B7BEA; --c6: #FF6FAE;
+  --rainbow: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c1));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { min-height: 100%; }
+body {
+  font-family: G, 'Apple SD Gothic Neo', sans-serif; color: var(--ink); overflow-x: hidden;
+  background: linear-gradient(125deg, #FFD6EC, #E6DBFF, #C9F7FF, #FFF6B0, #FFD6EC); background-size: 400% 400%;
+  animation: holo 16s ease-in-out infinite; -webkit-user-select: none; user-select: none;
+}
+@keyframes holo { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+/* ── 배경: 격자 · 반짝이 · 버블 ── */
+.grid { position: fixed; inset: -60px; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.75) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.75) 2px, transparent 2px);
+  background-size: 48px 48px; animation: gridmove 6s linear infinite; }
+@keyframes gridmove { to { transform: translate(48px, 48px); } }
+.deco { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.star { position: absolute; width: var(--s); height: var(--s); background: #fff;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 4px #fff); animation: twinkle var(--d) ease-in-out var(--dl) infinite; opacity: 0; }
+.star.y { background: #FFF6B0; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.bub { position: absolute; bottom: -120px; width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 9%, transparent 10%), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 30%, transparent) 0 62%, color-mix(in srgb, var(--c) 70%, #fff) 100%);
+  border: 2px solid color-mix(in srgb, var(--c) 75%, #fff); animation: rise var(--d) linear var(--dl) infinite; }
+@keyframes rise { 0% { transform: translate(0, 0); } 25% { transform: translate(18px, -30vh); } 50% { transform: translate(-14px, -60vh); } 75% { transform: translate(16px, -90vh); } 100% { transform: translate(0, -125vh); } }
+
+/* ── 위쪽 전광판 ── */
+.marquee { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 38px; overflow: hidden; background: var(--ink);
+  border-bottom: 3px solid #fff; box-shadow: 0 3px 0 var(--ink); padding-top: env(safe-area-inset-top); }
+.track { display: flex; width: max-content; animation: mq 22s linear infinite; }
+.track span { white-space: nowrap; padding: 0 18px; line-height: 38px; font-size: 15px; font-weight: 700; color: #fff;
+  text-shadow: 0 0 6px var(--pink), 0 0 12px var(--pink); }
+.track b { color: #FFF26B; animation: blink 1s steps(1) infinite; }
+@keyframes mq { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: .15; } }
+
+/* ── 알림 팝업 ── */
+.pop { position: fixed; z-index: 25; top: 54px; left: 50%; width: min(92vw, 380px); transform: translate(-50%, -160%);
+  background: #fff; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden;
+  transition: transform .7s cubic-bezier(.2, 1.6, .4, 1); }
+.pop.show { transform: translate(-50%, 0); }
+.pop.hide { transform: translate(-50%, -160%); transition-timing-function: ease-in; }
+.pop .tb { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; color: #fff; font-size: 13px; font-weight: 700;
+  background: linear-gradient(90deg, #3F6FE8, var(--pink)); text-shadow: 1px 1px 0 var(--ink); border-bottom: 3px solid var(--ink); }
+.pop .x { width: 22px; height: 22px; background: #fff; border: 2px solid var(--ink); font-size: 13px; line-height: 16px; color: var(--ink); text-shadow: none; }
+.pop .body { display: flex; gap: 12px; align-items: center; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+.pop .ico { font-size: 30px; animation: ring 1.2s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes ring { 0%, 60%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(-16deg); } 20%, 40% { transform: rotate(16deg); } }
+.pop .body b { color: var(--pink); }
+
+/* ── 장면 공통 ── */
+.scene { position: relative; z-index: 5; min-height: 100vh; min-height: 100dvh; padding: 120px 18px 40px; display: flex; flex-direction: column; align-items: center; }
+.scene[hidden] { display: none; }
+
+/* ── 장면 1: 봉투 ── */
+#s-env { justify-content: center; padding-top: 140px; }
+.to-line { font-size: 15px; margin-bottom: 26px; text-align: center; line-height: 1.7; min-height: 52px; }
+.to-line b { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; }
+.stage { position: relative; width: min(86vw, 360px); aspect-ratio: 3 / 2; perspective: 1000px; }
+.halo { position: absolute; inset: -30% -20%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0, rgba(255,214,236,.6) 35%, transparent 68%);
+  animation: halo 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes halo { 50% { transform: scale(1.08); opacity: .75; } }
+.tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+.env { position: absolute; inset: 0; cursor: pointer; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(10px 12px 0 rgba(42, 33, 66, .9)); }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+.env:active { animation-play-state: paused; }
+.env > * { position: absolute; }
+.e-back { inset: 0; }
+.e-back svg, .e-front svg, .face svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.letter { left: 6%; right: 6%; top: 7%; height: 86%; z-index: 2; background: var(--paper); border: 3px solid var(--ink); border-radius: 8px;
+  background-image: repeating-linear-gradient(transparent 0 21px, #EFE6FF 21px 23px); padding: 16px 16px 0; overflow: hidden;
+  transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); }
+.letter .lh { font-size: 13px; font-weight: 700; color: var(--pink); }
+.letter .lt { font-size: 22px; font-weight: 700; margin-top: 6px; background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px var(--ink); }
+.letter .ls { font-size: 12px; margin-top: 6px; color: #6B6286; }
+.e-front { inset: 0; z-index: 3; pointer-events: none; }
+.flap { left: 0; right: 0; top: 0; height: 60%; z-index: 5; transform-origin: 50% 0; transform-style: preserve-3d; transform: perspective(900px) rotateX(0deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.in { transform: rotateX(180deg); }
+.addr { z-index: 4; left: 8%; bottom: 8%; font-size: clamp(12px, 3.7vw, 15px); font-weight: 700; line-height: 1.5; pointer-events: none; }
+.addr small { display: block; font-weight: 400; font-size: .78em; color: #6B6286; }
+.stamp { z-index: 4; right: 7%; bottom: 10%; width: 22%; aspect-ratio: 4 / 5; pointer-events: none; background: #fff; padding: 5px;
+  background: radial-gradient(circle at 5px 5px, transparent 3.2px, #fff 3.8px) -5px -5px / 10px 10px; transform: rotate(6deg); }
+.stamp i { display: grid; place-items: center; height: 100%; border: 2px solid var(--ink); font-style: normal; font-weight: 700; text-align: center; line-height: 1.15;
+  font-size: clamp(10px, 3.2vw, 13px); color: #fff; background: linear-gradient(160deg, var(--c1), var(--c4)); text-shadow: 1px 1px 0 var(--ink); }
+.post { z-index: 4; right: 22%; bottom: 34%; width: 20%; aspect-ratio: 1; border: 2px dashed rgba(42, 33, 66, .45); border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center; font-size: 9px; color: rgba(42, 33, 66, .55); text-align: center; line-height: 1.3; transform: rotate(-12deg); }
+.seal { z-index: 6; left: 50%; top: 60%; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.seal .half { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.3, .8, .4, 1), opacity .7s; }
+.seal .half.l { clip-path: polygon(0 0, 54% 0, 44% 35%, 56% 60%, 46% 100%, 0 100%); }
+.seal .half.r { clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 56% 60%, 44% 35%); }
+.seal svg { width: 100%; height: 100%; display: block; }
+.seal .pulse { position: absolute; inset: -18%; border-radius: 50%; border: 3px solid #fff; animation: ping 1.6s ease-out infinite; }
+@keyframes ping { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.badge { z-index: 7; right: -10px; top: -12px; min-width: 34px; height: 34px; border-radius: 999px; background: #E0193A; color: #fff; font-weight: 700; font-size: 18px;
+  display: grid; place-items: center; border: 3px solid var(--ink); animation: badge 1s ease-in-out infinite; pointer-events: none; }
+@keyframes badge { 50% { transform: scale(1.18); } }
+.hint { margin-top: 44px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; animation: hint 1.1s ease-in-out infinite; }
+.hint i { font-style: normal; display: inline-block; background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--ink); }
+@keyframes hint { 50% { transform: translateY(-6px); } }
+.from-line { margin-top: 18px; font-size: 13px; color: #4A4266; min-height: 20px; }
+.caret::after { content: '▌'; animation: blink .8s steps(1) infinite; margin-left: 1px; }
+
+/* 여는 동작 */
+.opening .env { animation: none; cursor: default; }
+.opening .seal .half.l { transform: translate(-90%, 40%) rotate(-50deg); opacity: 0; }
+.opening .seal .half.r { transform: translate(90%, 50%) rotate(60deg); opacity: 0; }
+.opening .seal .pulse, .opening .badge { display: none; }
+.opening .flap { animation: flapopen .75s cubic-bezier(.5, 0, .3, 1) .25s forwards; }
+@keyframes flapopen { 0% { transform: perspective(900px) rotateX(0); z-index: 5; } 49% { z-index: 5; } 50% { z-index: 1; } 100% { transform: perspective(900px) rotateX(180deg); z-index: 1; } }
+.opening .letter { transform: translateY(-66%); transition-delay: .95s; }
+.opening .hint, .opening .from-line, .opening .to-line { opacity: 0; transition: opacity .3s; }
+.flash { position: fixed; inset: 0; z-index: 40; background: #fff; opacity: 0; pointer-events: none; }
+.flash.go { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 25% { opacity: .95; } 100% { opacity: 0; } }
+.zoomout .stage { transition: transform .7s cubic-bezier(.6, 0, .4, 1), opacity .6s; transform: scale(2.4) translateY(10%); opacity: 0; }
+
+/* ── 장면 2: 광고 메일 초대장 ── */
+#s-mail { padding-top: 70px; }
+.win { width: min(100%, 440px); background: #ECE9F5; border: 4px solid var(--ink); border-radius: 14px; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+.enter .win { animation: winin .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes winin { from { transform: scale(.4) translateY(80px) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.win > .tb { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; color: #fff; font-weight: 700; font-size: 15px;
+  background: linear-gradient(90deg, #3F6FE8, var(--pink)); text-shadow: 2px 2px 0 var(--ink); border-bottom: 4px solid var(--ink); }
+.tbb { display: flex; gap: 6px; }
+.tbb button { width: 26px; height: 26px; background: #fff; border: 2.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 14px; line-height: 18px; text-shadow: none; }
+.shake { animation: shake .45s; }
+@keyframes shake { 20% { transform: translateX(-10px) rotate(-1deg); } 40% { transform: translateX(10px) rotate(1deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.tabs { display: flex; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 3px solid var(--ink); font-size: 12px; overflow: hidden; white-space: nowrap; }
+.tabs span { border: 2px solid var(--ink); border-radius: 6px; padding: 3px 8px; background: #F3F0FA; }
+.tabs span.on { background: #FFE16B; font-weight: 700; }
+.inbox { list-style: none; background: #fff; border-bottom: 3px solid var(--ink); }
+.inbox li { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; padding: 8px 12px; font-size: 12px; color: #A49DB8; border-bottom: 2px dashed #E2DCF0; }
+.inbox li.hot { background: #FFF3C4; color: #E0193A; font-weight: 700; font-size: 13px; }
+.inbox li.hot em { font-style: normal; background: #E0193A; color: #fff; border-radius: 4px; padding: 0 4px; margin-right: 4px; font-size: 10px; animation: blink 1s steps(1) infinite; }
+.mail { position: relative; margin: 12px; padding: 18px 18px 22px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.meta { font-size: 12.5px; color: #6B6286; line-height: 1.8; border-bottom: 2px solid #EEE8F8; padding-bottom: 10px; min-height: 78px; }
+.meta b { color: var(--ink); }
+.hero { position: relative; text-align: center; margin: 46px 0 4px; }
+.big { display: inline-flex; gap: 2px; font-size: clamp(54px, 17vw, 74px); font-weight: 700; line-height: 1.05; }
+.big span { display: inline-block; background: var(--rainbow); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 2.5px var(--ink); animation: shimmer 3s linear infinite; opacity: 0; }
+.enter .big span { animation: pop .6s cubic-bezier(.2, 1.8, .4, 1) calc(var(--i) * .12s + .7s) forwards, shimmer 3s linear infinite; }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.2) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: 300% 0; } }
+.burst { position: absolute; right: -10px; top: -48px; width: 80px; height: 80px; display: grid; place-items: center; opacity: 0; }
+.enter .burst { animation: stick .7s cubic-bezier(.2, 1.6, .4, 1) 1.5s forwards; }
+@keyframes stick { from { opacity: 0; transform: scale(3) rotate(-90deg); } to { opacity: 1; transform: rotate(12deg); } }
+.burst::before { content: ''; position: absolute; inset: 0; background: #FFE16B; border: 0; animation: spin 9s linear infinite;
+  clip-path: polygon(50% 0, 59% 18%, 79% 9%, 79% 30%, 100% 33%, 88% 50%, 100% 67%, 79% 70%, 79% 91%, 59% 82%, 50% 100%, 41% 82%, 21% 91%, 21% 70%, 0 67%, 12% 50%, 0 33%, 21% 30%, 21% 9%, 41% 18%);
+  filter: drop-shadow(0 0 0 var(--ink)); box-shadow: inset 0 0 0 3px var(--ink); }
+.burst b { position: relative; font-size: 12px; line-height: 1.15; text-align: center; transform: rotate(-4deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sub { text-align: center; white-space: nowrap; font-size: clamp(14px, 4.1vw, 18px); font-weight: 700; margin-top: 6px; }
+.sub u { text-decoration: none; background: linear-gradient(transparent 45%, var(--lime) 45%); padding: 0 4px; }
+.reveal { opacity: 0; transform: translateY(18px); }
+.enter .reveal { animation: up .6s cubic-bezier(.2, 1.2, .4, 1) var(--t) forwards; }
+@keyframes up { to { opacity: 1; transform: none; } }
+
+/* 홀로그램 이용권 */
+.ticket-wrap { perspective: 800px; margin: 22px 0 6px; }
+.ticket { position: relative; display: grid; grid-template-columns: 1fr 86px; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden;
+  background: linear-gradient(135deg, #FFE4F2, #E8E0FF 40%, #D9FAFF 70%, #FFF8C9); box-shadow: 5px 5px 0 var(--ink);
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .2s ease-out; }
+.t-main { padding: 14px 14px 12px; border-right: 3px dashed var(--ink); position: relative; }
+.t-main small { display: block; font-size: 10px; letter-spacing: 2px; color: #6B6286; }
+.t-main b { display: block; font-size: 22px; margin-top: 4px; }
+.t-main span { display: block; font-size: 14px; font-weight: 700; color: var(--pink); margin-top: 2px; }
+.t-main em { display: inline-block; font-style: normal; font-size: 11px; margin-top: 8px; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; }
+.t-stub { display: grid; align-content: center; justify-items: center; gap: 4px; padding: 8px 4px; text-align: center; }
+.t-stub small { font-size: 10px; color: #6B6286; }
+.t-stub b { font-size: 16px; letter-spacing: 1px; }
+.barcode { width: 60px; height: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); }
+.ticket::before, .ticket::after { content: ''; position: absolute; right: 74px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); z-index: 2; }
+.ticket::before { top: -13px; } .ticket::after { bottom: -13px; }
+.foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.95) 38%, rgba(255,120,200,.7) 45%, rgba(120,220,255,.7) 52%, rgba(255,255,255,.95) 58%, transparent 75%);
+  background-size: 250% 100%; animation: foil 3.2s ease-in-out infinite; }
+@keyframes foil { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+
+/* 기능 목록 */
+.feat { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.feat li { position: relative; border: 2.5px solid var(--ink); border-radius: 10px; padding: 9px 8px 9px 10px; background: #F7F3FF; font-size: clamp(11px, 3.2vw, 12.5px); letter-spacing: -.3px; font-weight: 700; line-height: 1.35; }
+.feat li::before { content: '♥'; color: var(--c); margin-right: 4px; }
+.feat li i { position: absolute; top: -9px; right: 6px; font-style: normal; font-size: 9px; background: #E0193A; color: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 0 3px; animation: blink 1.1s steps(1) infinite; }
+
+/* 클릭 버튼 */
+.cta { position: relative; display: block; width: 100%; margin-top: 24px; padding: 5px; border-radius: 999px; overflow: hidden; border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink), 0 0 0 0 rgba(255, 61, 127, .6); animation: glow 1.4s ease-in-out infinite; transition: transform .12s; }
+.cta::before { content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
+  background: conic-gradient(var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c1)); animation: spin 2.2s linear infinite; }
+.cta span { position: relative; display: block; border-radius: 999px; padding: 15px 8px; background: var(--pink); color: #fff; font-weight: 700;
+  font-size: clamp(20px, 6vw, 25px); text-shadow: 2px 2px 0 var(--ink); }
+.cta span i { font-style: normal; display: inline-block; animation: nudge .6s ease-in-out infinite alternate; }
+.cta span i.r { animation-direction: alternate-reverse; }
+@keyframes nudge { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes glow { 50% { box-shadow: 6px 6px 0 var(--ink), 0 0 0 10px rgba(255, 61, 127, 0); } 0% { box-shadow: 6px 6px 0 var(--ink), 0 0 0 0 rgba(255, 61, 127, .55); } }
+.cta:active { transform: translate(4px, 4px) scale(.98); box-shadow: 2px 2px 0 var(--ink); }
+.real { text-align: center; font-size: 11px; color: #8A80A8; margin-top: 10px; animation: blink 1.4s steps(1) infinite; }
+
+/* 꿀팁 */
+.tip { margin-top: 20px; border: 2.5px dashed #9B7BEA; border-radius: 12px; padding: 12px 12px 10px; background: #FBF8FF; }
+.tip h3 { font-size: 13px; text-align: center; margin-bottom: 8px; color: #7A5BD6; }
+.tip ol { list-style: none; display: grid; gap: 6px; }
+.tip li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; font-size: 12.5px; line-height: 1.45; }
+.tip li b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; }
+.tip li u { text-decoration: none; background: var(--lemon); padding: 0 3px; font-weight: 700; }
+.fine { margin-top: 16px; font-size: 10.5px; color: #A9A2BE; text-align: center; line-height: 1.6; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px 12px; font-size: 11px; color: #6B6286; }
+.lcd { font-weight: 700; background: #20301F; color: #9CFF7A; padding: 3px 8px; border-radius: 4px; border: 2px solid var(--ink); text-shadow: 0 0 4px #9CFF7A; }
+.replay { text-decoration: underline; font-size: 11px; color: #6B6286; }
+
+/* 효과 캔버스 · 토스트 */
+#fx { position: fixed; inset: 0; z-index: 35; pointer-events: none; }
+.toast { pointer-events: none; position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 45; transform: translate(-50%, 220%); opacity: 0;
+  background: var(--ink); color: #fff; font-size: 14px; padding: 10px 16px; border-radius: 999px; border: 2px solid #fff; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); white-space: nowrap; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .big span, .reveal, .burst { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="deco" id="deco"></div>
+<canvas id="fx"></canvas>
+<div class="flash" id="flash"></div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span><b>★</b> (광고) 축 당첨!! 빌런즈 회원님께만 드리는 특별 초대장 <b>★</b> 지금 바로 열어 보세요 ♥ <b>☆</b> 수신거부 불가 ^^ <b>★</b></span>
+</div></div>
+
+<div class="pop" id="pop" role="status">
+  <div class="tb"><span>✉ 새 편지 알림</span><button class="x" id="pop-x" aria-label="닫기">×</button></div>
+  <div class="body"><span class="ico">💌</span><p><b>빌런즈</b> 회원님,<br>1통의 편지가 도착했습니다!</p></div>
+</div>
+
+<!-- 장면 1: 봉투 -->
+<main class="scene" id="s-env">
+  <p class="to-line" id="to-line"><b>To. 빌런즈 회원님</b><br><span class="caret" id="typing" data-text="띵동~ 당신만을 위한 편지가 도착했어요"></span></p>
+  <div class="stage" id="stage">
+    <div class="halo"></div>
+    <div class="tilt" id="tilt">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="편지 봉투 열기">
+        <div class="e-back"><svg viewBox="0 0 360 240" preserveAspectRatio="none"><rect x="3" y="3" width="354" height="234" rx="14" fill="#FF9CCB" stroke="#2A2142" stroke-width="5"/>
+          <path d="M3 3 L180 140 L357 3" fill="#F27DB6" opacity=".55"/></svg></div>
+        <div class="letter" id="letter"><p class="lh">♥ SPECIAL INVITATION ♥</p><p class="lt">축 당첨!!</p><p class="ls">오늘의 한 줄 평생 무료 이용권</p></div>
+        <div class="e-front"><svg viewBox="0 0 360 240" preserveAspectRatio="none">
+          <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#fff" opacity=".55"/></pattern></defs>
+          <path d="M3 3 L180 136 L357 3 L357 223 Q357 237 343 237 L17 237 Q3 237 3 223 Z" fill="#FFD3E8" stroke="#2A2142" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M3 3 L180 136 L357 3 L357 223 Q357 237 343 237 L17 237 Q3 237 3 223 Z" fill="url(#dots)"/>
+          <path d="M6 234 L150 118 M354 234 L210 118" stroke="#E79AC0" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="addr">To. 빌런즈 회원님<small>From. 오늘의 한 줄 운영팀</small></div>
+        <div class="post">XH<br>♥<br>LUCKY<br>MAIL</div>
+        <div class="stamp"><i>XH<br>♥<br>LOVE</i></div>
+        <div class="flap" id="flap">
+          <div class="face out"><svg viewBox="0 0 360 144" preserveAspectRatio="none"><path d="M3 3 L357 3 L188 136 Q180 142 172 136 Z" fill="#FFC1DF" stroke="#2A2142" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M3 3 L357 3 L188 136 Q180 142 172 136 Z" fill="url(#dots)"/><path d="M30 12 L180 124 L330 12" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="7 9" opacity=".8"/></svg></div>
+          <div class="face in"><svg viewBox="0 0 360 144" preserveAspectRatio="none"><path d="M3 3 L357 3 L188 136 Q180 142 172 136 Z" fill="#F07AB3" stroke="#2A2142" stroke-width="5" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="seal" id="seal"><span class="pulse"></span>
+          <div class="half l"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></div>
+          <div class="half r"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></div>
+        </div>
+        <div class="badge">1</div>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="hint">👆 <i>봉투를 눌러서 열어 보세요</i></p>
+  <p class="from-line">From. 오늘의 한 줄 운영팀</p>
+</main>
+
+<!-- 장면 2: 광고 메일 모양 초대장 -->
+<main class="scene" id="s-mail" hidden>
+  <div class="win" id="win">
+    <div class="tb"><span>✉ 럭키메일 - 편지 읽기</span><span class="tbb"><button data-joke aria-label="최소화">_</button><button data-joke aria-label="최대화">□</button><button data-joke aria-label="닫기">×</button></span></div>
+    <div class="tabs"><span class="on">받은편지함 1</span><span>보낸편지함</span><span>스팸편지함 99+</span><span>주소록</span></div>
+    <ul class="inbox">
+      <li class="hot"><span>★</span><span><em>NEW</em>(광고) ★축★ 빌런즈님 당첨!!</span><span>방금</span></li>
+      <li><span>☆</span><span>(광고) 컬러링 1곡 무료!! 지금 다운로드</span><span>12:03</span></li>
+      <li><span>☆</span><span>(광고) 미니홈피 배경음악 할인 이벤트</span><span>어제</span></li>
+    </ul>
+    <div class="mail">
+      <p class="meta" id="meta" data-lines="보낸사람 <b>오늘의 한 줄 운영팀</b> &lt;lucky@capsule.pages&gt;|받는사람 <b>빌런즈 회원님</b>|제목 <b>(광고) ★축★ 평생 무료 이용권 도착</b>"></p>
+      <div class="hero">
+        <p class="big" aria-label="축 당첨!!"><span style="--i:0">축</span><span style="--i:1">&nbsp;</span><span style="--i:2">당</span><span style="--i:3">첨</span><span style="--i:4">!</span><span style="--i:5">!</span></p>
+        <div class="burst"><b>평생<br>무료<br>♥</b></div>
+      </div>
+      <p class="sub reveal" style="--t:1.7s"><u>XH 가사 하루 한 줄</u> 뽑기 이용권</p>
+      <div class="ticket-wrap reveal" style="--t:1.9s">
+        <div class="ticket" id="ticket">
+          <div class="t-main"><small>ADMIT ONE · 입장권</small><b>오늘의 한 줄</b><span>평생 무료 이용권</span><em>XH × 빌런즈</em></div>
+          <div class="t-stub"><small>No.</small><b id="tno">000042</b><i class="barcode"></i></div>
+          <div class="foil"></div>
+        </div>
+      </div>
+      <ul class="feat"><li class="reveal" style="--t:2.20s;--c:#E5484D">매일 가사 캡슐 뽑기<i>NEW</i></li><li class="reveal" style="--t:2.32s;--c:#3F8CFF">모으는 가사 도감<i>NEW</i></li><li class="reveal" style="--t:2.44s;--c:#F5B82E">생일·기념일 캘린더<i>NEW</i></li><li class="reveal" style="--t:2.56s;--c:#2BB673">찐팬 인증 퀴즈<i>NEW</i></li></ul>
+      <button class="cta reveal" id="cta" style="--t:2.8s"><span><i>▶</i> 지금 바로 클릭!! <i class="r">◀</i></span></button>
+      <p class="real reveal" style="--t:3s">↑ 진짜로 눌러져요 ↑</p>
+      <div class="tip reveal" style="--t:3.2s">
+        <h3>♡ 앱처럼 쓰는 꿀팁 ♡</h3>
+        <ol>
+          <li><b>1</b><span>위 <u>지금 바로 클릭!!</u> 버튼 누르기</span></li>
+          <li><b>2</b><span>브라우저 메뉴(<u>⋮</u> 또는 <u>≡</u>) 열기</span></li>
+          <li><b>3</b><span><u>홈 화면에 추가</u> → 아이콘이 생기면 완성!</span></li>
+        </ol>
+      </div>
+      <p class="fine reveal" style="--t:3.4s">본 메일은 빌런즈 회원님께만 발송되었습니다.<br>수신거부는 받지 않습니다 ^^</p>
+    </div>
+    <div class="foot"><span>이 편지를 연 사람 <span class="lcd">너!</span></span><button class="replay" id="replay">↺ 편지 다시 열기</button></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="waxg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#E5484D"/><stop offset="1" stop-color="#A0174F"/></radialGradient>
+    <g id="wax">
+      <path d="M50 4 C62 2 66 10 76 10 C86 12 88 22 94 30 C100 40 94 48 96 58 C98 70 88 74 84 84 C78 94 68 92 58 96 C48 100 40 92 30 92 C18 90 16 80 10 72 C2 62 8 54 5 44 C2 32 12 26 18 18 C26 8 38 6 50 4 Z" fill="url(#waxg)" stroke="#2A2142" stroke-width="4"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#7A0F3A" stroke-width="3" opacity=".55"/>
+      <path d="M50 70 L32 52 A10 10 0 0 1 50 38 A10 10 0 0 1 68 52 Z" fill="#7A0F3A" opacity=".75"/>
+      <path d="M50 66 L35 51 A8 8 0 0 1 50 41 A8 8 0 0 1 65 51 Z" fill="#FF8EC0"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function () {
+  const C = window.INVITE;
+  const $ = (s) => document.querySelector(s);
+  const COLORS = C.colors.concat(['#FFFFFF', '#FFE16B', '#FF3D7F']);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+  /* 배경 장식 */
+  const deco = $('#deco');
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('i');
+    s.className = 'star' + (i % 3 ? '' : ' y');
+    s.style.cssText = `left:${rand(2, 96)}%;top:${rand(6, 96)}%;--s:${rand(8, 22)}px;--d:${rand(1.8, 3.6)}s;--dl:${rand(0, 3)}s`;
+    deco.appendChild(s);
+  }
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('i');
+    b.className = 'bub';
+    b.style.cssText = `left:${rand(0, 92)}%;--s:${rand(26, 78)}px;--c:${C.colors[i % C.colors.length]};--d:${rand(13, 24)}s;--dl:${-rand(0, 20)}s`;
+    deco.appendChild(b);
+  }
+  const tr = $('#track'); tr.innerHTML += tr.innerHTML; // 끊김 없는 전광판
+
+  /* 토스트 */
+  let tt;
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); };
+
+  /* 타자 효과 */
+  function type(el, text, speed, done) {
+    el.textContent = ''; el.classList.add('caret');
+    let i = 0;
+    const step = () => {
+      el.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, speed); else { setTimeout(() => el.classList.remove('caret'), 600); done && done(); }
+    };
+    setTimeout(step, speed);
+  }
+
+  /* ── 효과 캔버스: 꽃가루 + 손끝 반짝이 ── */
+  const cv = $('#fx'), x = cv.getContext('2d');
+  let W, H, DPR, parts = [], running = false;
+  const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0); };
+  size(); addEventListener('resize', size);
+  function shape(p) {
+    x.fillStyle = p.c;
+    if (p.k === 0) { x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); return; }
+    if (p.k === 1) { x.beginPath(); x.arc(0, 0, p.s / 2.6, 0, 7); x.fill(); return; }
+    if (p.k === 2) { // 하트
+      const s = p.s / 16; x.beginPath(); x.moveTo(0, 5 * s);
+      x.bezierCurveTo(-9 * s, -2 * s, -5 * s, -9 * s, 0, -4 * s); x.bezierCurveTo(5 * s, -9 * s, 9 * s, -2 * s, 0, 5 * s); x.fill(); return;
+    }
+    const r = p.s / 1.6; x.beginPath(); // 반짝이 별
+    x.moveTo(0, -r); x.quadraticCurveTo(0, 0, r, 0); x.quadraticCurveTo(0, 0, 0, r); x.quadraticCurveTo(0, 0, -r, 0); x.quadraticCurveTo(0, 0, 0, -r); x.fill();
+  }
+  function loop() {
+    x.clearRect(0, 0, W, H);
+    parts = parts.filter((p) => p.life > 0 && p.y < H + 40);
+    for (const p of parts) {
+      p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx + Math.sin(p.t * p.wf) * p.wa; p.y += p.vy; p.r += p.vr; p.t++; p.life--;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, p.flip ? Math.cos(p.t * .12) : 1);
+      x.globalAlpha = Math.min(1, p.life / 30); shape(p); x.restore();
+    }
+    if (parts.length) requestAnimationFrame(loop); else { running = false; x.clearRect(0, 0, W, H); }
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+  function burst(cx, cy, n, power = 1) {
+    n = reduce ? Math.min(n, 20) : n;
+    for (let i = 0; i < n; i++) {
+      const a = rand(-Math.PI, 0) + rand(-.4, .4), v = rand(6, 15) * power;
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - rand(2, 5), g: .32, drag: .965, r: rand(0, 6), vr: rand(-.25, .25),
+        s: rand(9, 17), k: Math.floor(rand(0, 4)), c: COLORS[Math.floor(rand(0, COLORS.length))], life: rand(110, 190), t: 0, wf: rand(.05, .12), wa: rand(.3, 1.2), flip: Math.random() < .6 });
+    }
+    kick();
+  }
+  function rain(n) {
+    for (let i = 0; i < n; i++) parts.push({ x: rand(0, W), y: rand(-H * .6, -10), vx: rand(-1, 1), vy: rand(1, 3), g: .05, drag: .99, r: rand(0, 6), vr: rand(-.15, .15),
+      s: rand(9, 16), k: Math.floor(rand(0, 4)), c: COLORS[Math.floor(rand(0, COLORS.length))], life: 400, t: 0, wf: rand(.03, .08), wa: rand(.5, 1.5), flip: true });
+    kick();
+  }
+  let lastTrail = 0;
+  addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (reduce || now - lastTrail < 28) return;
+    lastTrail = now;
+    parts.push({ x: e.clientX, y: e.clientY, vx: rand(-1, 1), vy: rand(-1.5, .5), g: .04, drag: .96, r: 0, vr: rand(-.1, .1), s: rand(8, 14), k: 3,
+      c: COLORS[Math.floor(rand(0, COLORS.length))], life: 40, t: 0, wf: 0, wa: 0, flip: false });
+    kick();
+  }, { passive: true });
+
+  /* ── 장면 1: 봉투 ── */
+  setTimeout(() => $('#pop').classList.add('show'), 600);
+  setTimeout(() => $('#pop').classList.add('hide'), 6000);
+  $('#pop-x').onclick = () => $('#pop').classList.add('hide');
+  const ty = $('#typing'); type(ty, ty.dataset.text, 70);
+
+  const stage = $('#stage'), tilt = $('#tilt');
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg');
+    tilt.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 18 + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+
+  let opened = false;
+  function openEnv() {
+    if (opened) return;
+    opened = true;
+    $('#pop').classList.add('hide');
+    const env = $('#s-env'); env.classList.add('opening');
+    vib([15, 30, 15]);
+    const r = $('#seal').getBoundingClientRect();
+    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height / 2, 26, .6), 80);
+    setTimeout(() => { vib(30); }, 900);
+    setTimeout(() => {
+      const lr = $('#letter').getBoundingClientRect();
+      burst(lr.left + lr.width * .2, lr.top + 20, 60); burst(lr.right - lr.width * .2, lr.top + 20, 60);
+      vib([20, 40, 20, 40, 60]);
+    }, 1500);
+    setTimeout(() => { env.classList.add('zoomout'); $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go'); }, 2300);
+    setTimeout(showMail, 2650);
+  }
+  $('#env').addEventListener('click', openEnv);
+  $('#env').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+
+  /* ── 장면 2: 초대장 ── */
+  function showMail() {
+    $('#s-env').hidden = true;
+    const m = $('#s-mail'); m.hidden = false; m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter');
+    window.scrollTo(0, 0);
+    rain(reduce ? 15 : 70);
+    const meta = $('#meta'), lines = meta.dataset.lines.split('|');
+    meta.innerHTML = '';
+    let k = 0;
+    const nextLine = () => {
+      if (k >= lines.length) return;
+      const tmp = document.createElement('div'); tmp.innerHTML = lines[k];
+      const row = document.createElement('div'); meta.appendChild(row);
+      const plain = tmp.textContent; let i = 0;
+      const step = () => { row.textContent = plain.slice(0, ++i); if (i < plain.length) setTimeout(step, 22); else { row.innerHTML = lines[k]; k++; setTimeout(nextLine, 90); } };
+      step();
+    };
+    setTimeout(nextLine, 350);
+    setTimeout(() => { const b = $('.big').getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 50, .8); }, 1450);
+    $('#tno').textContent = String(C.ticketNo || 42).padStart(6, '0');
+  }
+
+  const ticket = $('#ticket');
+  ticket.addEventListener('pointermove', (e) => {
+    const r = ticket.getBoundingClientRect();
+    ticket.style.setProperty('--ty', ((e.clientX - r.left) / r.width - .5) * 24 + 'deg');
+    ticket.style.setProperty('--tx', -((e.clientY - r.top) / r.height - .5) * 20 + 'deg');
+  });
+  ticket.addEventListener('pointerleave', () => { ticket.style.setProperty('--tx', '0deg'); ticket.style.setProperty('--ty', '0deg'); });
+
+  const jokes = ['※ 수신거부 불가 ^^', '못 닫아요~ 버튼을 눌러 주세요 ♥', '이 편지는 닫히지 않습니다 ★'];
+  let jk = 0;
+  document.querySelectorAll('[data-joke]').forEach((b) => (b.onclick = () => {
+    const w = $('#win'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+    toast(jokes[jk++ % jokes.length]); vib(40);
+  }));
+
+  $('#cta').onclick = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, 90, 1.1); vib([30, 30, 60]);
+    toast('입장 중… ♥');
+    setTimeout(() => { location.href = C.url; }, 900);
+  };
+  $('#replay').onclick = () => {
+    opened = false;
+    $('#s-mail').hidden = true;
+    const env = $('#s-env'); env.classList.remove('opening', 'zoomout'); env.hidden = false;
+    window.scrollTo(0, 0);
+    type($('#typing'), $('#typing').dataset.text, 60);
+  };
+})();
+</script>
+</body>
+</html>
